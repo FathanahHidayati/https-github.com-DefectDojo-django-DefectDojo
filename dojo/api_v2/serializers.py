@@ -2662,9 +2662,6 @@ class ReImportScanSerializer(CommonImportScanSerializer):
     scan_type = serializers.ChoiceField(
         choices=get_choices_sorted(), required=True,
     )
-    engagement = serializers.PrimaryKeyRelatedField(
-        required=False, queryset=Engagement.objects.all(),
-    )
     test = serializers.PrimaryKeyRelatedField(
         required=False, queryset=Test.objects.all(),
     )
