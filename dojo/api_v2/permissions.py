@@ -469,6 +469,14 @@ class UserHasImportPermission(permissions.BasePermission):
             converted_dict["product_type"] = auto_create.get_target_product_type_if_exists(**converted_dict)
             converted_dict["product"] = auto_create.get_target_product_if_exists(**converted_dict)
             converted_dict["engagement"] = auto_create.get_target_engagement_if_exists(**converted_dict)
+            # Guard: if an engagement was resolved by ID and product_name also
+            # resolved to a product, they must agree.  An attacker could otherwise
+            # supply an engagement ID they own (passing the permission check below)
+            # while pointing product_name at a product they cannot access.
+            if (converted_dict.get("engagement") and converted_dict.get("product") and
+                    converted_dict["engagement"].product != converted_dict["product"]):
+                msg = "The specified engagement does not belong to the specified product."
+                raise serializers.ValidationError(msg)
         except (ValueError, TypeError) as e:
             # Raise an explicit drf exception here
             raise ValidationError(e)
@@ -769,6 +777,14 @@ class UserHasReimportPermission(permissions.BasePermission):
             converted_dict["product"] = auto_create.get_target_product_if_exists(**converted_dict)
             converted_dict["engagement"] = auto_create.get_target_engagement_if_exists(**converted_dict)
             converted_dict["test"] = auto_create.get_target_test_if_exists(**converted_dict)
+            # Guard: if an engagement was resolved by ID and product_name also
+            # resolved to a product, they must agree.  An attacker could otherwise
+            # supply an engagement ID they own (passing the permission check below)
+            # while pointing product_name at a product they cannot access.
+            if (converted_dict.get("engagement") and converted_dict.get("product") and
+                    converted_dict["engagement"].product != converted_dict["product"]):
+                msg = "The specified engagement does not belong to the specified product."
+                raise serializers.ValidationError(msg)
         except (ValueError, TypeError) as e:
             # Raise an explicit drf exception here
             raise ValidationError(e)
