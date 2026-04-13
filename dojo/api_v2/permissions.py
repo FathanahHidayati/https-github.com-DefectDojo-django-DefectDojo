@@ -409,6 +409,7 @@ class UserHasRiskAcceptancePermission(permissions.BasePermission):
             Permissions.Risk_Acceptance,
             Permissions.Risk_Acceptance,
             Permissions.Risk_Acceptance,
+            Permissions.Risk_Acceptance,
         )
 
 
